@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thiệp kỷ niệm | Bóng đá thôn Thanh Trì (2020–2025)</title>
+
+  <style>
+    :root{
+      --bg1:#061b12;
+      --bg2:#0c3b28;
+      --card:#0b1f16cc;
+      --text:#f3fbf7;
+      --muted:#cfe7dc;
+      --accent:#ffd166;
+      --accent2:#06d6a0;
+      --line:#ffffff22;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+      --max: 980px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      color:var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(1200px 600px at 15% 20%, #1c8a5f55 0%, transparent 60%),
+        radial-gradient(900px 500px at 90% 15%, #ffd16633 0%, transparent 60%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* “Sân cỏ” kẻ vạch */
+    .pitch{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.35;
+      background:
+        linear-gradient(90deg, transparent 0 48%, #ffffff10 48% 52%, transparent 52% 100%),
+        repeating-linear-gradient(
+          0deg,
+          #ffffff08 0px,
+          #ffffff08 2px,
+          transparent 2px,
+          transparent 44px
+        );
+      mix-blend-mode: overlay;
+    }
+
+    header{
+      padding: 26px 18px 10px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:min(var(--max), 100%);
+      padding: 0 18px 40px;
+      margin: 0 auto;
+      position:relative;
+    }
+
+    .hero{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+      margin-top: 6px;
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding: 10px 14px;
+      border:1px solid var(--line);
+      border-radius: 999px;
+      background: #061b12aa;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      font-weight: 650;
+      letter-spacing:.2px;
+    }
+    .badge .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: var(--accent2);
+      box-shadow: 0 0 0 4px #06d6a022;
+    }
+
+    .title{
+      margin: 12px 0 6px;
+      font-size: clamp(26px, 3.2vw, 44px);
+      line-height:1.12;
+      letter-spacing: .2px;
+      font-weight: 850;
+      text-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    .subtitle{
+      margin:0;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.6;
+      max-width: 70ch;
+    }
+
+    .cta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top: 12px;
+    }
+
+    button, a.btn{
+      appearance:none;
+      border:1px solid var(--line);
+      background: #0b1f16aa;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-weight: 650;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      text-decoration:none;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      backdrop-filter: blur(10px);
+    }
+    button:hover, a.btn:hover{
+      transform: translateY(-1px);
+      border-color:#ffffff33;
+      background:#0b1f16dd;
+    }
+    .primary{
+      border-color:#ffd16655;
+      background:#ffd16622;
+    }
+    .primary:hover{
+      background:#ffd16633;
+      border-color:#ffd16688;
+    }
+
+    main{
+      margin-top: 18px;
+    }
+
+    .card{
+      border:1px solid var(--line);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(600px 180px at 12% 0%, #ffd16633 0%, transparent 65%),
+        radial-gradient(600px 180px at 88% 0%, #06d6a022 0%, transparent 65%);
+      pointer-events:none;
+    }
+
+    .card-inner{
+      position:relative;
+      padding: 20px 18px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 14px;
+    }
+    @media (max-width: 860px){
+      .grid{grid-template-columns: 1fr;}
+    }
+
+    .memo{
+      padding: 18px 18px 6px;
+      border-radius: 18px;
+      border:1px dashed #ffffff26;
+      background: #061b12a8;
+      backdrop-filter: blur(6px);
+    }
+
+    .memo h2{
+      margin:0 0 10px;
+      font-size: 18px;
+      letter-spacing:.2px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .memo p{
+      margin:0 0 12px;
+      color: var(--text);
+      line-height: 1.85;
+      font-size: 15.8px;
+    }
+
+    .side{
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+
+    .tile{
+      border:1px solid var(--line);
+      background: #061b12aa;
+      border-radius: 18px;
+      padding: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .tile h3{
+      margin:0 0 8px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing:.2px;
+      text-transform: uppercase;
+    }
+
+    .tile .big{
+      font-size: 18px;
+      font-weight: 850;
+      margin:0 0 6px;
+      letter-spacing:.3px;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px;
+    }
+    .chip{
+      border:1px solid var(--line);
+      background:#0b1f16aa;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight:650;
+    }
+
+    footer{
+      margin-top: 14px;
+      color:#cfe7dcaa;
+      font-size: 13px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events:none;
+      background:#061b12ee;
+      border:1px solid #ffffff26;
+      color:var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+      transition: all .18s ease;
+      font-weight:650;
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="pitch" aria-hidden="true"></div>
+
+  <header>
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <div class="badge">
+            <span class="dot"></span>
+            <span>Giải bóng đá thôn Thanh Trì | 2020–2025</span>
+          </div>
+
+          <h1 class="title">Mãi bên nhau anh em nhé! ⚽🏆</h1>
+          <p class="subtitle">
+            Một tấm thiệp nhỏ, chứa một hành trình lớn: mồ hôi, tiếng cười, cái bắt tay sau trận và những mùa xuân sân cỏ lại rộn ràng.
+          </p>
+
+          <div class="cta">
+            <button class="primary" id="btnCopy">
+              📎 Copy link thiệp
+            </button>
+            <button id="btnPrint" title="In ra hoặc lưu PDF">
+              🖨️ In / Lưu PDF
+            </button>
+            <a class="btn" href="#noidung">
+              📜 Xem nội dung
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" id="noidung">
+      <div class="card-inner">
+        <div class="grid">
+          <article class="memo">
+            <h2>🏟️ Thư gửi anh em Thanh Trì</h2>
+            <p>
+              Thấm thoắt thời gian trôi qua, 5 năm anh em sát cánh bên nhau (2020 – 2025) đã trở thành một hành trình đầy ắp kỷ niệm, mồ hôi và cảm xúc.
+              Từ những ngày đầu năm 2020 còn non trẻ nhưng căng tràn nhiệt huyết, cho đến giai đoạn bùng nổ đam mê ở các mùa giải 2023, 2024, 2025,
+              bóng đá thôn Thanh Trì đã chứng kiến sự trưởng thành rõ nét của từng tập thể, từng xóm.
+            </p>
+            <p>
+              Xóm Chùa đã khẳng định bản lĩnh và đẳng cấp khi xuất sắc lên ngôi vô địch ở các năm 2020, 2024 và 2025, để lại dấu ấn đậm nét trong lòng người hâm mộ;
+              trong khi đó xóm Đê cũng có một mùa giải 2023 đầy thuyết phục và xứng đáng, ghi tên mình vào lịch sử giải đấu.
+            </p>
+            <p>
+              Dẫu có khoảng lặng 2021 – 2022 khi đôi chân phải tạm nghỉ vì đại dịch Covid, nhưng ngọn lửa đam mê, tinh thần thể thao và tình anh em vẫn luôn âm ỉ cháy trong tim mỗi người,
+              để rồi bùng lên mạnh mẽ hơn khi sân cỏ rộn ràng trở lại.
+            </p>
+            <p>
+              Những chiến thắng, những thất bại, những cái bắt tay và nụ cười sau trận đấu đã gắn kết tất cả chúng ta thành một tập thể đoàn kết, không thể tách rời.
+              Hi vọng rằng trong mùa giải tới, xóm Trại và xóm Giữa sẽ thật sự nỗ lực, quyết tâm hơn nữa để tạo nên những bất ngờ mới,
+              góp phần làm cho giải đấu ngày càng hấp dẫn và công bằng.
+            </p>
+            <p>
+              Bước sang năm 2026, với tinh thần đoàn kết và niềm tin ấy, hi vọng Giải bóng đá thôn Thanh Trì chào xuân Bính Ngọ sẽ thành công tốt đẹp,
+              mang đến một mùa xuân rộn ràng, ấm áp và thêm nhiều ký ức đẹp cho tất cả anh em.
+              <strong>Mãi bên nhau anh em nhé!</strong>
+            </p>
+          </article>
+
+          <aside class="side">
+            <div class="tile">
+              <h3>🏆 Thành tích</h3>
+              <p class="big">Xóm Chùa</p>
+              <div class="chips">
+                <span class="chip">Vô địch 2020</span>
+                <span class="chip">Vô địch 2024</span>
+                <span class="chip">Vô địch 2025</span>
+              </div>
+              <div style="height:10px"></div>
+              <p class="big">Xóm Đê</p>
+              <div class="chips">
+                <span class="chip">Vô địch 2023</span>
+              </div>
+            </div>
+
+            <div class="tile">
+              <h3>🌿 2026</h3>
+              <p class="big">Chào xuân Bính Ngọ</p>
+              <p style="margin:0;color:var(--muted);line-height:1.6">
+                Giữ lửa đam mê, chơi đẹp, đoàn kết, và để sân cỏ trở thành nơi lưu giữ ký ức.
+              </p>
+              <div class="chips">
+                <span class="chip">Đoàn kết</span>
+                <span class="chip">Công bằng</span>
+                <span class="chip">Máu lửa</span>
+                <span class="chip">Tình anh em</span>
+              </div>
+            </div>
+
+            <div class="tile">
+              <h3>✍️ Ký tên</h3>
+              <p style="margin:0;color:var(--muted);line-height:1.7">
+                Từ: <strong>Anh em Thanh Trì</strong><br />
+                Gửi: <strong>Người anh em mình thương</strong>
+              </p>
+              <div style="height:10px"></div>
+              <button id="btnEdit" title="Sửa nhanh phần ký tên">
+                📝 Sửa người gửi / người nhận
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <footer>
+          <span>© Thanh Trì Football Memories (2020–2025)</span>
+          <span style="color:#cfe7dc88">Mở bằng điện thoại hay máy tính đều ổn.</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Đã copy link! Gửi cho anh em thôi 😄</div>
+
+  <script>
+    const toast = document.getElementById("toast");
+
+    function showToast(text){
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    // Copy link
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      const url = window.location.href;
+      try{
+        await navigator.clipboard.writeText(url);
+        showToast("Đã copy link! Gửi cho anh em thôi 😄");
+      }catch{
+        // fallback
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Đã copy link (fallback) ✅");
+      }
+    });
+
+    // Print / Save PDF
+    document.getElementById("btnPrint").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Quick edit signer/recipient (simple)
+    document.getElementById("btnEdit").addEventListener("click", () => {
+      const from = prompt("Nhập tên người gửi (ví dụ: Ban tổ chức / Anh em Thanh Trì):", "Anh em Thanh Trì");
+      const to = prompt("Nhập tên người nhận (ví dụ: Anh em Xóm Chùa / Tất cả anh em):", "Người anh em mình thương");
+      if(from) document.querySelector("aside .tile:nth-child(3) p").innerHTML =
+        `Từ: <strong>${escapeHtml(from)}</strong><br />Gửi: <strong>${escapeHtml(to || "Người anh em mình thương")}</strong>`;
+      showToast("Đã cập nhật ký tên ✍️");
+    });
+
+    function escapeHtml(str){
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+      }[m]));
+    }
+  </script>
+</body>
+</html>
